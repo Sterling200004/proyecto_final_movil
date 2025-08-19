@@ -16,47 +16,195 @@ class AcercaScreen extends StatelessWidget {
     required String telefono,
     required String telegram,
     required String fotoAsset,
+    required int index,
   }) {
-    return Card(
-      color: Colors.grey[100]?.withOpacity(0.8),
-      margin: EdgeInsets.symmetric(vertical: 8, horizontal: 0),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    final colors = [
+      Colors.green[700],
+      Colors.blue[700],
+      Colors.purple[700],
+      Colors.orange[700],
+    ];
+    final color = colors[index % colors.length];
+
+    return Container(
+      margin: EdgeInsets.only(bottom: 20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 10,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Row(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
           children: [
-            CircleAvatar(
-              radius: 30,
-              backgroundImage: AssetImage(fotoAsset),
+            // Foto y nombre
+            Row(
+              children: [
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: color!, width: 3),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [color.withOpacity(0.1), color.withOpacity(0.3)],
+                    ),
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      fotoAsset,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Icon(Icons.person, size: 40, color: color);
+                      },
+                    ),
+                  ),
+                ),
+                SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        nombre,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.green[800],
+                        ),
+                      ),
+                      SizedBox(height: 4),
+                      Text(
+                        "Matrícula: $matricula",
+                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            SizedBox(width: 12),
-            Expanded(
+
+            SizedBox(height: 16),
+
+            // Información de contacto
+            Container(
+              padding: EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.green[50],
+                borderRadius: BorderRadius.circular(16),
+              ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(nombre,
-                      style: TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.bold)),
-                  SizedBox(height: 4),
-                  Text("Matrícula: $matricula",
-                      style: TextStyle(fontSize: 14)),
-                  SizedBox(height: 4),
-                  Text("Tel: $telefono", style: TextStyle(fontSize: 14)),
-                  SizedBox(height: 6),
                   Row(
                     children: [
-                      IconButton(
-                        icon: FaIcon(FontAwesomeIcons.phone, size: 18),
-                        onPressed: () => _launchUrl("tel:$telefono"),
+                      Icon(Icons.phone, color: Colors.green[700], size: 20),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          telefono,
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey[700],
+                          ),
+                        ),
                       ),
-                      IconButton(
-                        icon: FaIcon(FontAwesomeIcons.telegram, size: 18),
-                        onPressed: () => _launchUrl(telegram),
+                    ],
+                  ),
+                  SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Icon(Icons.message, color: Colors.green[700], size: 20),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          "Disponible en Telegram",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey[700],
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ],
               ),
+            ),
+
+            SizedBox(height: 16),
+
+            // Botones de acción
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Material(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.green[700],
+                  child: InkWell(
+                    onTap: () => _launchUrl("tel:$telefono"),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.call, color: Colors.white, size: 18),
+                          SizedBox(width: 8),
+                          Text(
+                            "Llamar",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Material(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.blue[700],
+                  child: InkWell(
+                    onTap: () => _launchUrl(telegram),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          FaIcon(
+                            FontAwesomeIcons.telegram,
+                            color: Colors.white,
+                            size: 18,
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            "Telegram",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -68,34 +216,141 @@ class AcercaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Acerca de"),
+        title: Text(
+          "Acerca de Nosotros",
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         centerTitle: true,
-        backgroundColor: Colors.green[700], // estilo minimalista
+        backgroundColor: Colors.green[700],
+        elevation: 0,
+        foregroundColor: Colors.white,
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Text("Equipo del Proyecto",
-                  style:
-                  TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-              SizedBox(height: 16),
-              _buildMiembro(
-                nombre: "Yelis Payero",
-                matricula: "2023-0930",
-                telefono: "+18091234567",
-                telegram: "https://t.me/+SxHepjSBCmdiZGEx",
-                fotoAsset: "assets/foto_yelis.jpg",
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.green[50]!, Colors.white],
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Header
+                  Container(
+                    padding: EdgeInsets.all(20),
+                    margin: EdgeInsets.only(bottom: 24),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Icon(Icons.group, size: 50, color: Colors.green[700]),
+                        SizedBox(height: 12),
+                        Text(
+                          "Equipo de Desarrollo",
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green[800],
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          "Creando soluciones innovadoras para el cuidado del medio ambiente",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey[600],
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  // Miembros del equipo
+                  Text(
+                    "Nuestro Equipo",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.green[700],
+                    ),
+                  ),
+                  SizedBox(height: 16),
+
+                  _buildMiembro(
+                    nombre: "Yelis Payero",
+                    matricula: "2023-0930",
+                    telefono: "+18091234567",
+                    telegram: "https://t.me/+SxHepjSBCmdiZGEx",
+                    fotoAsset: "assets/foto_yelis.jpg",
+                    index: 0,
+                  ),
+
+                  _buildMiembro(
+                    nombre: "Sterling Vásquez",
+                    matricula: "2022-0260",
+                    telefono: "+18091234568",
+                    telegram: "https://t.me/+SxHepjSBCmdiZGEx",
+                    fotoAsset: "assets/foto_sterling.png",
+                    index: 1,
+                  ),
+
+                  // Información adicional
+                  Container(
+                    padding: EdgeInsets.all(20),
+                    margin: EdgeInsets.only(top: 16),
+                    decoration: BoxDecoration(
+                      color: Colors.green[50],
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.info_outline,
+                          size: 30,
+                          color: Colors.green[700],
+                        ),
+                        SizedBox(height: 12),
+                        Text(
+                          "Proyecto de Desarrollo de Aplicaciones Móviles",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green[800],
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          "Esta aplicación fue desarrollada como parte del compromiso con la conservación del medio ambiente y la educación ecológica.",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[700],
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-              _buildMiembro(
-                nombre: "Sterling Vásquez",
-                matricula: "2022-0260",
-                telefono: "+18091234568",
-                telegram: "https://t.me/+SxHepjSBCmdiZGEx",
-                fotoAsset: "assets/foto_sterling.png",
-              ),
-            ],
+            ),
           ),
         ),
       ),
