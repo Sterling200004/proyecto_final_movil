@@ -160,10 +160,12 @@ class _AreasProtegidasScreenState extends State<AreasProtegidasScreen> {
                   itemCount: areas.length,
                   itemBuilder: (context, index) {
                     final area = areas[index];
+
+                    // Determinar la imagen a usar
                     final imagen =
-                        area["imagen"] != null &&
-                            area["imagen"].toString().isNotEmpty
-                        ? area["imagen"]
+                        (area["imagen"] != null &&
+                            area["imagen"].toString().isNotEmpty)
+                        ? area["imagen"].toString()
                         : _obtenerImagenPorDefecto(area["tipo"]);
 
                     return Card(
@@ -191,11 +193,12 @@ class _AreasProtegidasScreenState extends State<AreasProtegidasScreen> {
                                 top: Radius.circular(15),
                               ),
                               child: Image.asset(
-                                "assets/$imagen",
+                                imagen, // Ya contiene la ruta correcta
                                 height: 180,
                                 width: double.infinity,
                                 fit: BoxFit.cover,
                                 errorBuilder: (context, error, stackTrace) {
+                                  // Si falla la carga de la imagen, mostrar icono
                                   return Container(
                                     height: 180,
                                     width: double.infinity,

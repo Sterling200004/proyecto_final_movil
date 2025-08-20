@@ -208,11 +208,11 @@ class _VoluntariadoScreenState extends State<VoluntariadoScreen> {
       appBar: AppBar(
         title: Text(
           "Programa de Voluntariado",
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.green[700],
-        foregroundColor: Colors.white,
-        elevation: 0,
+        elevation: 4,
+        centerTitle: true,
       ),
       body: Container(
         decoration: BoxDecoration(

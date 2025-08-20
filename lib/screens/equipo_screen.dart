@@ -30,11 +30,11 @@ class _EquipoScreenState extends State<EquipoScreen> {
       appBar: AppBar(
         title: Text(
           "Equipo del Ministerio",
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.green[700],
-        foregroundColor: Colors.white,
-        elevation: 0,
+        elevation: 4,
+        centerTitle: true,
       ),
       body: Container(
         decoration: BoxDecoration(

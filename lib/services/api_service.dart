@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:proyecto_final_movil/services/auth_service.dart';
 
 class ApiService {
   static const String baseUrl = "https://adamix.net/medioambiente";
@@ -60,6 +61,14 @@ class ApiService {
       print("Error de red en POST $endpoint: $e");
       return {"exito": false, "mensaje": "Error de conexión"};
     }
+  }
+
+  static Future<Map<String, String>> _getAuthHeaders() async {
+    final token = await AuthService.getToken();
+    return {
+      "Content-Type": "application/x-www-form-urlencoded",
+      if (token != null) "Authorization": "Bearer $token",
+    };
   }
 
   // ============================
@@ -129,4 +138,110 @@ class ApiService {
     "password": clave,
     "telefono": telefono,
   });
+
+  // Normativas
+  static Future<List<dynamic>> getNormativas({
+    String? tipo,
+    String? busqueda,
+  }) async {
+    String endpoint = "normativas";
+    List<String> params = [];
+
+    if (tipo != null && tipo.isNotEmpty) params.add("tipo=$tipo");
+    if (busqueda != null && busqueda.isNotEmpty)
+      params.add("busqueda=$busqueda");
+
+    if (params.isNotEmpty) {
+      endpoint += "?${params.join("&")}";
+    }
+
+    final uri = Uri.parse("$baseUrl/$endpoint");
+    try {
+      final headers = await _getAuthHeaders();
+      final res = await http.get(uri, headers: headers);
+
+      if (res.statusCode == 200) {
+        return jsonDecode(res.body);
+      } else {
+        print("Error ${res.statusCode} en GET $endpoint");
+        return [];
+      }
+    } catch (e) {
+      print("Error de red en GET $endpoint: $e");
+      return [];
+    }
+  }
+
+  // Reportes del usuario
+  static Future<List<dynamic>> getReportesUsuario() async {
+    final uri = Uri.parse("$baseUrl/reportes");
+    try {
+      final headers = await _getAuthHeaders();
+      final res = await http.get(uri, headers: headers);
+
+      if (res.statusCode == 200) {
+        return jsonDecode(res.body);
+      } else {
+        print("Error ${res.statusCode} en GET reportes");
+        return [];
+      }
+    } catch (e) {
+      print("Error de red en GET reportes: $e");
+      return [];
+    }
+  }
+
+  // Detalle de reporte
+  static Future<Map<String, dynamic>?> getDetalleReporte(String id) async {
+    final uri = Uri.parse("$baseUrl/reportes/$id");
+    try {
+      final headers = await _getAuthHeaders();
+      final res = await http.get(uri, headers: headers);
+
+      if (res.statusCode == 200) {
+        return jsonDecode(res.body);
+      } else {
+        print("Error ${res.statusCode} en GET reportes/$id");
+        return null;
+      }
+    } catch (e) {
+      print("Error de red en GET reportes/$id: $e");
+      return null;
+    }
+  }
+
+  // Crear reporte
+  static Future<Map<String, dynamic>> crearReporte({
+    required String titulo,
+    required String descripcion,
+    required String foto,
+    required double latitud,
+    required double longitud,
+  }) async {
+    final uri = Uri.parse("$baseUrl/reportes");
+    try {
+      final headers = await _getAuthHeaders();
+      final res = await http.post(
+        uri,
+        headers: headers,
+        body: {
+          "titulo": titulo,
+          "descripcion": descripcion,
+          "foto": foto,
+          "latitud": latitud.toString(),
+          "longitud": longitud.toString(),
+        },
+      );
+
+      if (res.statusCode == 201) {
+        return {"exito": true};
+      } else {
+        print("Error ${res.statusCode} en POST reportes: ${res.body}");
+        return {"exito": false, "mensaje": "Error al crear reporte"};
+      }
+    } catch (e) {
+      print("Error de red en POST reportes: $e");
+      return {"exito": false, "mensaje": "Error de conexión"};
+    }
+  }
 }
